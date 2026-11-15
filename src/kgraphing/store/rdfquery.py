@@ -30,7 +30,6 @@ def results_to_resultlist(results):
         for batch in results:
             query_vars=batch.vars
             batch_results.append(batch)
-            print(len(batch_results))
     else:
         batch_results=results
 
