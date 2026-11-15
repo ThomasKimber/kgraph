@@ -169,8 +169,6 @@ class QueryAPI:
         start_index = self.query_template.find(start_marker)
         end_index = self.query_template.find(end_marker)
 
-        print(start_index, end_index)
-
         if start_index == -1 and end_index == -1:
             return self.query_template
 
@@ -190,9 +188,17 @@ class QueryAPI:
         )
 
         else:
-            replacement = self._format_values_clause(
+            replacement_block_start = start_index + len(start_marker)
+            replacement_block_end = end_index - len(end_marker)
+            replacement_block = self.query_template[replacement_block_start:replacement_block_end]
+            values_list=self._format_values_list(
+                parameter=parameter, 
+                values=values
+            )
+            replacement = self._format_replacement_block(
+                replacement_block=replacement_block,
                 parameter=parameter,
-                values=values,
+                content=values_list
             )
 
         return (
@@ -200,9 +206,19 @@ class QueryAPI:
             + replacement
             + self.query_template[end_index:]
         )
+    
+    @staticmethod
+    def _format_replacement_block(
+            replacement_block, 
+            parameter, 
+            content
+    ):
+        
+        return replacement_block.replace(BATCH_VALUES.format(variable=parameter), content)
+        
 
     @staticmethod
-    def _format_values_clause(
+    def _format_values_list(
         parameter: str,
         values: list[Any],
     ) -> str:
@@ -229,8 +245,4 @@ class QueryAPI:
         if not formatted_values:
             raise ValueError("Cannot execute a batch query with no values")
 
-        return (
-            f"VALUES ?{parameter} {{\n"
-            + "\n".join(formatted_values)
-            + "\n}"
-        )
+        return "\n".join(formatted_values)
