@@ -89,10 +89,13 @@ class SchemaMapping:
         self.specifications = {}
         self.fully_qualified_names_tree = {}
         self.glob_vars = {}
+        self.templates = []
         for varname, varvalue in self.config["GlobalVariables"].items():
             self.glob_vars[varname] = varvalue
 
         self.stats_dict = {}
+
+        self.templates = self.config.get("Templates",[])
 
         # Validate that no InstanceNames appear more than once!
         # Duplicate InstanceNames in the mapping cause problems!

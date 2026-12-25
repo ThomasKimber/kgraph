@@ -10,20 +10,11 @@
                     "description": "A pointer to the schema file used to validate/govern the format of this file.",
                     "type": "string"
                 },
-                "Template" : {
+                "Templates" : {
                     "description" : "Metadata defining one or more template definitions supported by this mapping.",
-                    "type" : "object",
-                        "properties": {
-                            "Name" : {  "description" : "A name uniquely defining a template",
-                                        "type" : "string"},
-                            "Schema" : { "description" : "An ordered list of columns used to define the template",
-                                        "type" : "array",
-                                        "items" : {
-                                            "type" : "object",
-                                            "$ref" : "#/definitions/SchemaItems"
-                                        }
-                                    }
-                        }
+                    "type" : "array",
+                    "items": { "type" : "object",
+                               "$ref" : "#/definitions/TemplateItems" }
                 },
                 "Namespaces": {
                     "description": "A dictionary of namespace aliases with their longform urls to be used during de-serialisation.",
@@ -191,6 +182,26 @@
                         "additionalItems": false
                     }
                 }
+            }
+        },
+        "TemplateItems" : {
+            "properties" : {
+                "Name" : {
+                    "description" : "A name used to identify a template and its associated schema",
+                    "type" : "string"
+                },
+                "Annotation" : {
+                    "description" : "A documentation string providing additional context or usage instruction to a user",
+                    "type" : "string"
+                },
+                "Schema" : {
+                    "description" : "The collection of columns used to define a template",
+                    "type" : "array",
+                        "items" : {
+                            "type" : "object",
+                            "$ref" : "#/definitions/SchemaItems"
+                        }
+                    }
             }
         },
         "SchemaItems" : {
